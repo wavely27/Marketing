@@ -41,10 +41,7 @@ def test_wanx_image_generation():
     
     api_key = os.getenv("DASHSCOPE_API_KEY")
     if not api_key:
-        print("❌ 错误：未设置 DASHSCOPE_API_KEY 环境变量")
-        print()
-        print("请执行：")
-        print("export DASHSCOPE_API_KEY='sk-4606fd2047704648a31adadfdbe85186'")
+        print("❌ 错误：未读取到 DASHSCOPE_API_KEY")
         return False
     
     dashscope.api_key = api_key
@@ -217,13 +214,6 @@ def test_wanx_image_generation():
 
 
 if __name__ == "__main__":
-    print()
-    print("=" * 60)
-    print("提示：请确保已设置环境变量")
-    print("export DASHSCOPE_API_KEY='sk-4606fd2047704648a31adadfdbe85186'")
-    print("=" * 60)
-    print()
-    
     success = test_wanx_image_generation()
     
     print()

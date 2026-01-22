@@ -7,6 +7,10 @@
 import os
 import time
 from dashscope.audio.tts import SpeechSynthesizer
+from dotenv import load_dotenv
+
+# 加载 .env 文件
+load_dotenv()
 
 def test_sambert_tts():
     print("=" * 60)
@@ -16,7 +20,7 @@ def test_sambert_tts():
     
     api_key = os.getenv("DASHSCOPE_API_KEY")
     if not api_key:
-        print("❌ 错误：未设置 DASHSCOPE_API_KEY 环境变量")
+        print("❌ 错误：未读取到 DASHSCOPE_API_KEY")
         return False
         
     # 测试文本

@@ -2,6 +2,10 @@ import sys
 import os
 import asyncio
 from datetime import datetime
+from dotenv import load_dotenv
+
+# 加载 .env 文件
+load_dotenv()
 
 # 添加 backend 路径到 sys.path
 sys.path.append(os.path.join(os.path.dirname(__file__), "../backend"))
@@ -22,25 +26,12 @@ async def run_integration_test():
     try:
         # 1. 生成脚本
         print("\n[1/4] 生成分镜脚本...")
-        # 为了快速验证，手动限制为 1 个场景
-        script = {
-            "scenes": [
-                {
-                    "scene_id": 1,
-                    "duration": 3.0,
-                    "image_prompt": {"positive": "anime style, 1boy, holding sword, sneering, dynamic pose, golden sword energy, detailed background", "negative": "low quality"},
-                    "narration": {"text": "林枫冷笑一声，手中的长剑猛然挥出！", "emotion": "excited"}
-                }
-            ]
-        }
         
-        # 原逻辑注释掉
-        # if not os.getenv("DASHSCOPE_API_KEY"):
-        #     ...
-        # else:
-        #     script = llm_service.generate_script(novel_text)
+        # 使用真实 API
+        # 这里不再需要手动判断 env，因为 Service 内部会处理，或者抛出异常
+        script = llm_service.generate_script(novel_text)
             
-        print(f"✅ 脚本准备完成: {len(script['scenes'])} 个场景 (测试模式)")
+        print(f"✅ 脚本生成完成: {len(script['scenes'])} 个场景")
         
         scene_videos = []
         
@@ -50,26 +41,12 @@ async def run_integration_test():
             
             # 图片
             print("  Generating Image...")
-            if not os.getenv("DASHSCOPE_API_KEY"):
-                # Mock 图片生成 (复制之前的测试图)
-                img_path = f"output/images/scene_{i+1}.png"
-                if not os.path.exists(img_path):
-                    # 创建个假文件
-                    os.makedirs(os.path.dirname(img_path), exist_ok=True)
-                    with open(img_path, "wb") as f: f.write(b"fake image data")
-            else:
-                img_path = image_service.generate_image(scene["image_prompt"]["positive"], f"{task_id}_scene_{i+1}.png")
+            img_path = image_service.generate_image(scene["image_prompt"]["positive"], f"{task_id}_scene_{i+1}.png")
             print(f"  ✅ Image: {img_path}")
             
             # 音频
             print("  Generating Audio...")
-            if not os.getenv("DASHSCOPE_API_KEY"):
-                # Mock 音频
-                audio_path = f"output/audio/scene_{i+1}.mp3"
-                os.makedirs(os.path.dirname(audio_path), exist_ok=True)
-                with open(audio_path, "wb") as f: f.write(b"fake audio data")
-            else:
-                audio_path = audio_service.generate_audio(scene["narration"]["text"], "sambert-zhihao-v1", f"{task_id}_scene_{i+1}.mp3")
+            audio_path = audio_service.generate_audio(scene["narration"]["text"], "sambert-zhihao-v1", f"{task_id}_scene_{i+1}.mp3")
             print(f"  ✅ Audio: {audio_path}")
             
             # 视频合成

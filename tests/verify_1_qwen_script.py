@@ -69,13 +69,8 @@ def test_qwen_script_generation():
     
     api_key = os.getenv("DASHSCOPE_API_KEY")
     if not api_key:
-        print("❌ 错误：未设置 DASHSCOPE_API_KEY 环境变量")
-        print()
-        print("请执行以下命令设置：")
-        print("export DASHSCOPE_API_KEY='sk-4606fd2047704648a31adadfdbe85186'")
-        print()
-        print("或者创建 .env 文件，内容：")
-        print("DASHSCOPE_API_KEY=sk-4606fd2047704648a31adadfdbe85186")
+        print("❌ 错误：未读取到 DASHSCOPE_API_KEY")
+        print("请检查项目根目录下的 .env 文件是否配置正确。")
         return False
     
     try:
@@ -219,13 +214,6 @@ def test_qwen_script_generation():
 
 
 if __name__ == "__main__":
-    print()
-    print("=" * 60)
-    print("提示：请确保已设置环境变量")
-    print("export DASHSCOPE_API_KEY='sk-4606fd2047704648a31adadfdbe85186'")
-    print("=" * 60)
-    print()
-    
     success = test_qwen_script_generation()
     
     print()

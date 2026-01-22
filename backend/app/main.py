@@ -1,12 +1,29 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.api import router
+import os
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
     openapi_url=f"{settings.API_V1_STR}/openapi.json"
 )
+
+# 配置 CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # 生产环境应指定具体的域名
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# 挂载静态文件目录
+# 将 backend/output 目录挂载到 /static 路径下
+# 例如: output/video/abc.mp4 -> http://localhost:8000/static/video/abc.mp4
+app.mount("/static", StaticFiles(directory=settings.OUTPUT_DIR), name="static")
 
 # 注册路由
 app.include_router(router.api_router, prefix=settings.API_V1_STR)

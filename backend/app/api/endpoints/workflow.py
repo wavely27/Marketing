@@ -1,5 +1,6 @@
 from fastapi import APIRouter, HTTPException, BackgroundTasks
 from pydantic import BaseModel
+from app.core.config import settings
 from app.services.llm_service import llm_service
 from app.services.image_service import image_service
 from app.services.audio_service import audio_service
@@ -65,9 +66,14 @@ async def process_workflow(task_id: str, novel_text: str):
         final_filename = f"{task_id}_final.mp4"
         final_path = video_service.concat_videos(scene_videos, final_filename)
         
+        # 转换为 URL
+        # 返回相对路径，让前端决定 Base URL (或者通过代理访问)
+        relative_path = os.path.relpath(final_path, settings.OUTPUT_DIR)
+        video_url = f"/static/{relative_path}"
+        
         tasks[task_id]["status"] = "completed"
-        tasks[task_id]["result_video"] = final_path
-        print(f"[{task_id}] Workflow completed: {final_path}")
+        tasks[task_id]["result_video"] = video_url
+        print(f"[{task_id}] Workflow completed: {video_url}")
         
     except Exception as e:
         print(f"[{task_id}] Workflow failed: {e}")
