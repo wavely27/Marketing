@@ -37,7 +37,18 @@
 
 ### 已完成 ✅
 
-### 2026-01-22
+### 2026-01-22 (Week 1-2 冲刺)
+- [x] **后端架构**: 搭建 FastAPI + Pydantic 脚手架
+- [x] **核心服务**: 
+  - 集成通义千问 (Script)
+  - 集成通义万相 (Image)
+  - 集成阿里 Sambert (Audio)
+  - 实现 VideoService (FFmpeg wrapper)
+- [x] **工作流引擎**: 实现端到端任务编排 (/workflow/start)
+- [x] **前端开发**: 搭建 Vue 3 + Tailwind UI，实现任务提交与状态轮询
+- [x] **集成测试**: 验证了图片、音频生成的 API 调用链路
+
+### 2026-01-22 (技术验证)
 - [x] 初始化 Git 仓库
 - [x] 关联远程仓库 git@github.com:wavely27/Marketing.git
 - [x] 创建项目文档文件

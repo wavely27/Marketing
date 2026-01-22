@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/mac/quick/Marketing/backend/app/main.py", line 2, in <module>
+    from app.core.config import settings
+ModuleNotFoundError: No module named 'app'
