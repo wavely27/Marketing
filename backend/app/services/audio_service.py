@@ -1,15 +1,16 @@
 import os
+from typing import Tuple
 from dashscope.audio.tts import SpeechSynthesizer
 from app.core.config import settings
+from app.models.cost import AudioUsage
 
 class AudioService:
     def __init__(self):
         # dashscope sdk 全局配置已在 image_service 中设置，或者可以再次设置
         pass
 
-    def generate_audio(self, text: str, voice: str, output_filename: str) -> str:
+    def generate_audio(self, text: str, voice: str, output_filename: str) -> Tuple[str, AudioUsage]:
         try:
-            # 使用 Sambert 模型 (验证通过: sambert-zhihao-v1, sambert-zhichu-v1)
             result = SpeechSynthesizer.call(
                 model=voice,
                 text=text,
@@ -24,7 +25,12 @@ class AudioService:
                 with open(file_path, 'wb') as f:
                     f.write(result.get_audio_data())
                 
-                return file_path
+                usage = AudioUsage(
+                    model=voice,
+                    characters=len(text)
+                )
+                
+                return file_path, usage
             
             error_msg = getattr(result, 'message', 'Unknown error')
             raise Exception(f"TTS generation failed: {error_msg}")
